@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "map2onto"
+version = "0.1.0"
+description = "Map your data to existing ontologies: load your own OWL/RDF ontologies into a local index or Neo4j and match terms, UML models and tables to their classes and properties."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Andrea Riquelme" }]
+keywords = ["ontology", "owl", "rdf", "neo4j", "embeddings", "semantic-annotation", "rag"]
+dependencies = [
+    "rdflib>=7.0",
+    "sentence-transformers>=2.2",
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "openpyxl>=3.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/andreargr/map2onto"
+Documentation = "https://andreargr.github.io/map2onto/"
+Source = "https://github.com/andreargr/map2onto"
+Issues = "https://github.com/andreargr/map2onto/issues"
+Changelog = "https://andreargr.github.io/map2onto/changelog/"
+
+[project.optional-dependencies]
+neo4j = ["neo4j>=5.14"]
+dev = ["pytest>=7", "neo4j>=5.14"]
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9", "mkdocstrings[python]>=0.26", "ruff"]
+
+[project.scripts]
+map2onto = "map2onto.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+map2onto = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

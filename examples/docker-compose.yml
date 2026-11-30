@@ -1,0 +1,17 @@
+# Local Neo4j for map2onto.
+#   docker compose -f examples/docker-compose.yml up -d
+# Browser: http://localhost:7474   Bolt: bolt://localhost:7687
+services:
+  neo4j:
+    image: neo4j:5.26
+    container_name: map2onto-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/change-this-password
+    volumes:
+      - map2onto-neo4j-data:/data
+
+volumes:
+  map2onto-neo4j-data:

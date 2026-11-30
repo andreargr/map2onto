@@ -1,0 +1,72 @@
+@prefix :        <http://example.org/clinic#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/clinic> a owl:Ontology ;
+    rdfs:label "Small clinical example ontology" .
+
+# --- Classes -----------------------------------------------------------------
+
+:Patient a owl:Class ;
+    rdfs:label "Patient" ;
+    skos:altLabel "Client" ;
+    skos:definition "A person who receives medical care" .
+
+:Physician a owl:Class ;
+    rdfs:label "Physician" ;
+    skos:altLabel "Doctor" .
+
+:Visit a owl:Class ;
+    rdfs:label "Visit" ;
+    skos:altLabel "Encounter" ;
+    rdfs:comment "A meeting between a patient and a physician" .
+
+:Diagnosis a owl:Class ;
+    rdfs:label "Diagnosis" ;
+    rdfs:comment "A disease or condition identified in a patient" .
+
+:MedicalRecordNumber a owl:Class .   # no label: matched through its IRI name
+
+# --- Individuals ---------------------------------------------------------------
+
+:T2D a :Diagnosis ;
+    rdfs:label "Type 2 diabetes mellitus" .
+
+:HTN a :Diagnosis ;
+    rdfs:label "Hypertension" .
+
+# --- Object properties -------------------------------------------------------------
+
+:hasVisit a owl:ObjectProperty ;
+    rdfs:label "has visit" ;
+    rdfs:domain :Patient ;
+    rdfs:range :Visit .
+
+:attendedBy a owl:ObjectProperty ;
+    rdfs:label "attended by" ;
+    rdfs:domain :Visit ;
+    rdfs:range :Physician .
+
+:hasDiagnosis a owl:ObjectProperty ;
+    rdfs:label "has diagnosis" ;
+    rdfs:domain :Visit ;
+    rdfs:range :Diagnosis .
+
+# --- Data properties -----------------------------------------------------------------
+
+:birthDate a owl:DatatypeProperty ;
+    rdfs:label "birth date" ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Patient :Physician ) ] ;
+    rdfs:range xsd:date .
+
+:visitDate a owl:DatatypeProperty ;
+    rdfs:label "visit date" ;
+    rdfs:domain :Visit ;
+    rdfs:range xsd:dateTime .
+
+:name a owl:DatatypeProperty ;          # no domain: stored in the no-domain entry
+    rdfs:label "name" ;
+    rdfs:range xsd:string .

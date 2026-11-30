@@ -1,0 +1,26 @@
+@prefix :     <http://example.org/billing#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/billing> a owl:Ontology .
+
+:Invoice a owl:Class ;
+    rdfs:label "Invoice" ;
+    rdfs:comment "A bill sent to a customer" .
+
+:Payment a owl:Class ;
+    rdfs:label "Payment" .
+
+:Customer a owl:Class ;
+    rdfs:label "Customer" .
+
+:paidBy a owl:ObjectProperty ;
+    rdfs:label "paid by" ;
+    rdfs:domain :Invoice ;
+    rdfs:range :Customer .
+
+:amount a owl:DatatypeProperty ;
+    rdfs:label "amount" ;
+    rdfs:domain :Invoice ;
+    rdfs:range xsd:decimal .

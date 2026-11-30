@@ -1,0 +1,62 @@
+site_name: map2onto
+site_description: Map your data to existing ontologies
+site_url: https://andreargr.github.io/map2onto/
+repo_url: https://github.com/andreargr/map2onto
+repo_name: map2onto
+edit_uri: edit/main/docs/
+copyright: Copyright 2026 Andrea Riquelme — Apache License 2.0
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - User guide:
+      - Loading ontologies: loading.md
+      - Querying: querying.md
+      - Table annotation: table-annotation.md
+      - Configuration: configuration.md
+      - Command line: cli.md
+      - Error handling: errors.md
+  - API reference: reference.md
+  - Changelog: changelog.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.details
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_source: false
+            show_root_heading: true
+            show_signature_annotations: true
+            separate_signature: true
+            members_order: source
+            merge_init_into_class: true
+            filters: ["!^_"]

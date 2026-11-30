@@ -1,0 +1,26 @@
+# Build and documentation output
+site/
+build/
+dist/
+*.egg-info/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local indexes and data created while trying the package
+map2onto_index/
+indice_pruebas/
+my_index/
