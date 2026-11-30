@@ -1,0 +1,1167 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Map your data to existing ontologies">
+      
+      
+      
+        <link rel="canonical" href="https://andreargr.github.io/map2onto/table-annotation/">
+      
+      
+        <link rel="prev" href="../querying/">
+      
+      
+        <link rel="next" href="../configuration/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Table annotation - map2onto</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#table-annotation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="map2onto" class="md-header__button md-logo" aria-label="map2onto" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            map2onto
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Table annotation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/andreargr/map2onto" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    map2onto
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="map2onto" class="md-nav__button md-logo" aria-label="map2onto" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    map2onto
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/andreargr/map2onto" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    map2onto
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loading ontologies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../querying/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Querying
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Table annotation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Table annotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-the-ontologies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing the ontologies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annotating-column-headers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotating column headers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#matching-columns-to-data-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matching columns to data properties
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annotating-cell-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotating cell values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results-as-a-dataframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results as a DataFrame
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-the-ontologies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing the ontologies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annotating-column-headers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotating column headers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#matching-columns-to-data-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matching columns to data properties
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annotating-cell-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotating cell values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results-as-a-dataframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results as a DataFrame
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="table-annotation">Table annotation<a class="headerlink" href="#table-annotation" title="Permanent link">&para;</a></h1>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Annotates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>annotate_columns</code></td>
+<td>The <strong>column headers</strong> of a table (classes and, optionally, data properties)</td>
+</tr>
+<tr>
+<td><code>annotate_rows</code></td>
+<td>The <strong>unique values</strong> of one column</td>
+</tr>
+</tbody>
+</table>
+<h2 id="inputs">Inputs<a class="headerlink" href="#inputs" title="Permanent link">&para;</a></h2>
+<p>The <code>data</code> argument accepts:</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pandas <code>DataFrame</code></td>
+<td><code>df</code></td>
+</tr>
+<tr>
+<td>Path to <code>.csv</code>, <code>.tsv</code>, <code>.xls</code>, <code>.xlsx</code></td>
+<td><code>"data/patients.xlsx"</code></td>
+</tr>
+<tr>
+<td>Binary file object</td>
+<td><code>open("patients.csv", "rb")</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="n">rag</span><span class="o">.</span><span class="n">annotate_columns</span><span class="p">(</span><span class="s2">"patients.csv"</span><span class="p">)</span>
+<span class="n">rag</span><span class="o">.</span><span class="n">annotate_columns</span><span class="p">(</span><span class="s2">"patients.csv"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">";"</span><span class="p">)</span>                <span class="c1"># other separator</span>
+<span class="n">rag</span><span class="o">.</span><span class="n">annotate_columns</span><span class="p">(</span><span class="s2">"patients.xlsx"</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"2026"</span><span class="p">)</span>     <span class="c1"># another sheet</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="n">rag</span><span class="o">.</span><span class="n">annotate_columns</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="s2">"patients.parquet"</span><span class="p">))</span>   <span class="c1"># any format pandas reads</span>
+</code></pre></div>
+<h2 id="choosing-the-ontologies">Choosing the ontologies<a class="headerlink" href="#choosing-the-ontologies" title="Permanent link">&para;</a></h2>
+<p>When <code>ontology_ids</code> is given, those ontologies are used. When it is omitted,
+map2onto <strong>recommends</strong> them first:</p>
+<ol>
+<li>Each text (the column names, or a sample of up to <code>sample_size</code> values
+   for <code>annotate_rows</code>) votes for the ontology of its best class match
+   with a score of at least 0.8. A text without such a match votes for the
+   ontology whose summary embedding is closest.</li>
+<li>The <code>top_n</code> most-voted ontologies are used, ties included (default 2).
+   <code>top_n=0</code> keeps every ontology that received a vote.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">rag</span><span class="o">.</span><span class="n">annotate_columns</span><span class="p">(</span><span class="s2">"patients.csv"</span><span class="p">,</span> <span class="n">ontology_ids</span><span class="o">=</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">])</span>   <span class="c1"># explicit</span>
+<span class="n">rag</span><span class="o">.</span><span class="n">annotate_columns</span><span class="p">(</span><span class="s2">"patients.csv"</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>                   <span class="c1"># best recommended one</span>
+</code></pre></div>
+<p>You can also call the recommender directly:</p>
+<div class="highlight"><pre><span></span><code><span class="n">rag</span><span class="o">.</span><span class="n">recommend_ontologies</span><span class="p">([</span><span class="s2">"patient"</span><span class="p">,</span> <span class="s2">"visit date"</span><span class="p">,</span> <span class="s2">"diagnosis"</span><span class="p">],</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="c1"># ['clinic', 'billing']</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Because every text votes, unrelated columns (IDs, internal codes) can
+pull in an unrelated ontology when <code>top_n</code> is 2 or more. Use <code>top_n=1</code>
+or pass <code>ontology_ids</code> when you know which ontology applies.</p>
+</div>
+<h2 id="annotating-column-headers">Annotating column headers<a class="headerlink" href="#annotating-column-headers" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">rag</span><span class="o">.</span><span class="n">annotate_columns</span><span class="p">(</span>
+    <span class="s2">"patients.csv"</span><span class="p">,</span>
+    <span class="n">ontology_ids</span><span class="o">=</span><span class="s2">"clinic"</span><span class="p">,</span>
+    <span class="n">top_class_per_entity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">score_threshold</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
+    <span class="n">show_all</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"model_key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"minilm"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"ontologies"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"ontology_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clinic"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"score_threshold"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.7</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"mapping"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"patient"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="p">{</span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"class"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"iri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://example.org/clinic#Patient"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Patient"</span><span class="p">],</span>
+<span class="w">                                   </span><span class="nt">"comment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A person who receives medical care"</span><span class="p">}}</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"internal_code"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>show_all=True</code> keeps unmatched columns as empty lists; otherwise they are
+  left out.</li>
+<li><code>context=True</code> adds <code>{"description", "entities": {column: [{"ontology_id",
+  "iri", "label", "comment", "score"}]}}</code>.</li>
+<li><code>timing=True</code> adds <code>[{"encoding_seconds", "search_seconds", "total_seconds"}]</code>.</li>
+</ul>
+<p>See <a href="../querying/#about-scores">About scores</a> before choosing
+<code>score_threshold</code>.</p>
+<h2 id="matching-columns-to-data-properties">Matching columns to data properties<a class="headerlink" href="#matching-columns-to-data-properties" title="Permanent link">&para;</a></h2>
+<p>Many columns are not things but <strong>attributes</strong> of things: <code>credits</code>,
+<code>birth date</code>, <code>email</code>. In an ontology these are data properties
+(<code>owl:DatatypeProperty</code>), not classes. Add <code>include_properties=True</code> to
+look for them too:</p>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">rag</span><span class="o">.</span><span class="n">annotate_columns</span><span class="p">(</span><span class="s2">"students.csv"</span><span class="p">,</span> <span class="n">include_properties</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                              <span class="n">score_threshold</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">show_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p>Each ontology gets a <code>property_mapping</code> next to the class <code>mapping</code>, and
+the result reports the type inferred for each column:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"model_key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"minilm"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"ontologies"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"ontology_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"university"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"score_threshold"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"mapping"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"student"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"class"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"iri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"...#Student"</span><span class="p">,</span><span class="w"> </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">}}],</span>
+<span class="w">                  </span><span class="nt">"credits"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">"birth date"</span><span class="p">:</span><span class="w"> </span><span class="p">[]},</span>
+<span class="w">      </span><span class="nt">"property_mapping"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"student"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">        </span><span class="nt">"credits"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="p">{</span><span class="nt">"domains"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"iri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"...#Course"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Course"</span><span class="p">}],</span>
+<span class="w">           </span><span class="nt">"property"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"iri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"...#credits"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"credits"</span><span class="p">,</span><span class="w"> </span><span class="nt">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">},</span>
+<span class="w">           </span><span class="nt">"range_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://www.w3.org/2001/XMLSchema#integer"</span><span class="p">,</span>
+<span class="w">           </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"matched_field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"token"</span><span class="p">,</span><span class="w"> </span><span class="nt">"matched_text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"credits"</span><span class="p">}</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"birth date"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="p">{</span><span class="nt">"domains"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"iri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"...#Student"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Student"</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nt">"iri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"...#Professor"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Professor"</span><span class="p">}],</span>
+<span class="w">           </span><span class="nt">"property"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"iri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"...#birthDate"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"birth date"</span><span class="p">,</span><span class="w"> </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">},</span>
+<span class="w">           </span><span class="nt">"range_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://www.w3.org/2001/XMLSchema#date"</span><span class="p">,</span><span class="w"> </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">}</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"column_types"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"student"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w"> </span><span class="nt">"credits"</span><span class="p">:</span><span class="w"> </span><span class="s2">"number"</span><span class="p">,</span><span class="w"> </span><span class="nt">"birth date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"temporal"</span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>How it works:</p>
+<ul>
+<li><strong>Column names are compared with the data properties</strong> of each target
+  ontology, using the same texts as
+  <a href="../querying/#mapping-relations-and-attributes-to-properties"><code>similar_relations</code></a>
+  (property label, domain, definition...). Properties without a domain can
+  match too, with an empty <code>domains</code> list.</li>
+<li><strong>Each property appears once.</strong> A property attached to several classes,
+  for example through an <code>owl:unionOf</code> domain, is returned as a single match
+  whose <code>domains</code> lists all of them, best match first.</li>
+<li>
+<p><strong>The values decide which properties are allowed.</strong> Each column's type
+  is inferred from its values:</p>
+<table>
+<thead>
+<tr>
+<th>Values</th>
+<th>Column type</th>
+<th>Accepted property ranges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All numeric</td>
+<td><code>number</code></td>
+<td><code>xsd:integer</code>, <code>xsd:decimal</code>, <code>xsd:double</code>...</td>
+</tr>
+<tr>
+<td>All dates or times</td>
+<td><code>temporal</code></td>
+<td><code>xsd:date</code>, <code>xsd:dateTime</code>, <code>xsd:gYear</code>...</td>
+</tr>
+<tr>
+<td>Booleans</td>
+<td><code>boolean</code></td>
+<td><code>xsd:boolean</code></td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td><code>string</code></td>
+<td><code>xsd:string</code>, <code>rdf:langString</code>, <code>xsd:anyURI</code>...</td>
+</tr>
+<tr>
+<td>Empty column</td>
+<td><em>(none)</em></td>
+<td>any</td>
+</tr>
+</tbody>
+</table>
+<p>Properties with no range or a generic one (<code>rdfs:Literal</code>) are always
+accepted. So a <code>birth date</code> column filled with <code>"unknown"</code> will not be
+matched to an <code>xsd:date</code> property.
+- <strong>Scores use the same scale as classes</strong> (0.5 = unrelated, 1.0 = exact),
+  including the lexical boost for exact labels, so one <code>score_threshold</code>
+  works for both and you can compare them directly: if a column's best
+  property scores higher than its best class, it is probably an attribute.
+- <code>top_class_per_entity</code> also limits the properties per column, and
+  <code>show_all=True</code> lists columns without property matches as empty lists.
+- With <code>timing=True</code>, the timing entry also has <code>property_search_seconds</code>.</p>
+</li>
+</ul>
+<p>The option is off by default, so existing code gets exactly the same
+results as before. It is only available for <code>annotate_columns</code>: cell
+values are instances, not attributes.</p>
+<p>Choosing the best match per column:</p>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">rag</span><span class="o">.</span><span class="n">annotate_columns</span><span class="p">(</span><span class="s2">"students.csv"</span><span class="p">,</span> <span class="n">include_properties</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">score_threshold</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">onto</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">"ontologies"</span><span class="p">]:</span>
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">"column_types"</span><span class="p">]:</span>
+        <span class="bp">cls</span> <span class="o">=</span> <span class="p">(</span><span class="n">onto</span><span class="p">[</span><span class="s2">"mapping"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">col</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[</span><span class="kc">None</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">prop</span> <span class="o">=</span> <span class="p">(</span><span class="n">onto</span><span class="p">[</span><span class="s2">"property_mapping"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">col</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[</span><span class="kc">None</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">best</span> <span class="o">=</span> <span class="nb">max</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">prop</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="n">m</span><span class="p">[</span><span class="s2">"score"</span><span class="p">],</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">best</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">: no match"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">best</span> <span class="ow">is</span> <span class="bp">cls</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">: class </span><span class="si">{</span><span class="bp">cls</span><span class="p">[</span><span class="s1">'class'</span><span class="p">][</span><span class="s1">'iri'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">cls</span><span class="p">[</span><span class="s1">'score'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">domains</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">prop</span><span class="p">[</span><span class="s2">"domains"</span><span class="p">])</span> <span class="ow">or</span> <span class="s2">"-"</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">: property </span><span class="si">{</span><span class="n">prop</span><span class="p">[</span><span class="s1">'property'</span><span class="p">][</span><span class="s1">'iri'</span><span class="p">]</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">domains</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">prop</span><span class="p">[</span><span class="s1">'score'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="annotating-cell-values">Annotating cell values<a class="headerlink" href="#annotating-cell-values" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">result</span> <span class="o">=</span> <span class="n">rag</span><span class="o">.</span><span class="n">annotate_rows</span><span class="p">(</span>
+    <span class="s2">"patients.xlsx"</span><span class="p">,</span>
+    <span class="n">column_name</span><span class="o">=</span><span class="s2">"diagnosis"</span><span class="p">,</span>
+    <span class="n">ontology_ids</span><span class="o">=</span><span class="s2">"clinic"</span><span class="p">,</span>
+    <span class="n">include_individuals</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>The result has the same shape, with the unique cell values as <code>mapping</code>
+keys. With <code>include_individuals=True</code>, each match lists the individuals of
+the matched class ranked by similarity to the value. This is how a value
+like <code>"Hypertension"</code> can be mapped both to the class <em>Diagnosis</em> and to the
+individual <em>Hypertension</em>.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"mapping"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"Hypertension"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.86</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"class"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"iri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://example.org/clinic#Diagnosis"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Diagnosis"</span><span class="p">],</span><span class="w"> </span><span class="nt">"comment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"individuals"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="nt">"iri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://example.org/clinic#HTN"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hypertension"</span><span class="p">,</span><span class="w"> </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>A missing column raises <code>ColumnNotFoundError</code>; its <code>available</code> attribute
+  lists the real columns.</li>
+<li>A column with more distinct values than <code>max_entities</code> (default 200)
+  raises <code>LimitExceededError</code>. Raise the limit when creating <code>Map2Onto</code>,
+  or annotate a subset.</li>
+<li>The ontology recommendation samples values at random. Pass
+  <code>random_state=&lt;int&gt;</code> for reproducible results.</li>
+</ul>
+<h2 id="results-as-a-dataframe">Results as a DataFrame<a class="headerlink" href="#results-as-a-dataframe" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mapping_to_frame</span><span class="p">(</span><span class="n">result</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">onto</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">"ontologies"</span><span class="p">]:</span>
+        <span class="k">for</span> <span class="n">term</span><span class="p">,</span> <span class="n">matches</span> <span class="ow">in</span> <span class="n">onto</span><span class="p">[</span><span class="s2">"mapping"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">rank</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">matches</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                    <span class="s2">"ontology"</span><span class="p">:</span> <span class="n">onto</span><span class="p">[</span><span class="s2">"ontology_id"</span><span class="p">],</span>
+                    <span class="s2">"term"</span><span class="p">:</span> <span class="n">term</span><span class="p">,</span>
+                    <span class="s2">"rank"</span><span class="p">:</span> <span class="n">rank</span><span class="p">,</span>
+                    <span class="s2">"class_iri"</span><span class="p">:</span> <span class="n">m</span><span class="p">[</span><span class="s2">"class"</span><span class="p">][</span><span class="s2">"iri"</span><span class="p">],</span>
+                    <span class="s2">"class_label"</span><span class="p">:</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"class"</span><span class="p">][</span><span class="s2">"label"</span><span class="p">]),</span>
+                    <span class="s2">"score"</span><span class="p">:</span> <span class="n">m</span><span class="p">[</span><span class="s2">"score"</span><span class="p">],</span>
+                <span class="p">})</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+
+<span class="n">mapping_to_frame</span><span class="p">(</span><span class="n">rag</span><span class="o">.</span><span class="n">annotate_columns</span><span class="p">(</span><span class="s2">"patients.csv"</span><span class="p">,</span> <span class="n">top_class_per_entity</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"annotations.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 Andrea Riquelme — Apache License 2.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
